@@ -1,50 +1,45 @@
-# Power Apps for beginners
-
-**Training request workshop · 2 of 3**
+# Power Apps · Beginner to expert
 
 [1. SharePoint Online](https://github.com/pullagoramouika/sharepoint-online-for-beginners) → **2. Power Apps** → [3. Power Automate](https://github.com/pullagoramouika/power-automate-for-beginners)
 
-## Build a training request app
+**12 lessons · 4 levels · 12 interview questions · 1 assessed capstone**
 
-A **canvas app** lets you arrange controls on a screen. A gallery displays many records. A form edits one record. Power Fx formulas tell the controls how to respond.
+Build a responsive request centre where employees can find courses, submit requests, correct draft records and see approval outcomes.
 
-Use a work or school account with Power Apps maker access and permission to edit the [practice list](https://github.com/pullagoramouika/sharepoint-online-for-beginners). Use a personal practice environment with fictional data. The formulas below use English-locale separators.
+## Start here
 
-### 1 · Show requests
+Use a Power Apps maker account and the [SharePoint list setup](https://github.com/pullagoramouika/sharepoint-online-for-beginners/blob/main/WORKSHOP.md). Formulas use English separators. Use fictional data in an isolated environment. Advanced exercises may require help from a tenant administrator or access to a separate test environment.
 
-In [Power Apps](https://make.powerapps.com), create a blank canvas app. Rename the first screen **BrowseScreen**. Choose **Add data → SharePoint**, connect to your practice site and select **TrainingRequests**.
+**New here?** Begin with lesson 1. **Already built the [original workshop](WORKSHOP.md)?** Run the [practice checks](PRACTICE.md) and continue at lesson 4.
 
-Insert a vertical gallery called **RequestsGallery**. Set its **Items** property to
+Work through one level per week at your own pace. Save a screenshot, an expected result and one failed test with its fix for every lab. Each lesson ends with an interview question and a hidden model answer.
 
-```powerfx
-SortByColumns(TrainingRequests, "ID", SortOrder.Descending)
-```
+### Foundations
 
-Set the title label’s **Text** to `ThisItem.Title` and the subtitle’s **Text** to `ThisItem.Status.Value`. Each row has its own ThisItem. Status is a choice, so Value gives the readable label.
+- [ ] [1. Choose the right app](lessons/01-choose-the-right-app.md)
+- [ ] [2. Records and galleries](lessons/02-records-and-galleries.md)
+- [ ] [3. Forms and navigation](lessons/03-forms-and-navigation.md)
 
-### 2 · Collect a new request
+### Intermediate
 
-Add a blank screen named **RequestScreen**. Insert an **Edit form** named **RequestForm**. Set DataSource to `TrainingRequests` and DefaultMode to `FormMode.New`. Add only Title, CourseDate and Cost. Let SharePoint supply the default status.
+- [ ] [4. Power Fx and validation](lessons/04-power-fx-and-validation.md)
+- [ ] [5. State and variables](lessons/05-state-and-variables.md)
+- [ ] [6. Edit records safely](lessons/06-edit-records-safely.md)
 
-Add buttons and select each property in the formula bar.
+### Advanced
 
-| Control | Property | Formula |
-|---|---|---|
-| New request on BrowseScreen | OnSelect | `NewForm(RequestForm); Navigate(RequestScreen)` |
-| Save on RequestScreen | OnSelect | `SubmitForm(RequestForm)` |
-| Cancel on RequestScreen | OnSelect | `ResetForm(RequestForm); Back()` |
-| RequestForm | OnSuccess | `Refresh(TrainingRequests); Navigate(BrowseScreen)` |
-| RequestForm | OnFailure | `Notify(RequestForm.Error, NotificationType.Error)` |
-| Refresh on BrowseScreen | OnSelect | `Refresh(TrainingRequests)` |
+- [ ] [7. Delegation and search](lessons/07-delegation-and-search.md)
+- [ ] [8. Patch and error handling](lessons/08-patch-and-error-handling.md)
+- [ ] [9. Responsive and accessible design](lessons/09-responsive-and-accessible-design.md)
 
-Navigation belongs in OnSuccess because saving can fail. Keeping the form open lets the employee correct the problem.
+### Expert
 
-### 3 · Test before publishing
+- [ ] [10. Components and diagnostics](lessons/10-components-and-diagnostics.md)
+- [ ] [11. Security and deployment](lessons/11-security-and-deployment.md)
+- [ ] [12. Capstone request centre](lessons/12-capstone-request-centre.md)
 
-Preview the app. Submit a course with a future date and cost of 500. Check that one new item appears in SharePoint with Status Pending. Save the app privately. A hidden field or filtered gallery does not restrict access to the underlying list.
+## Finish the course
 
-[Try the practice challenges](./PRACTICE.md) · [Power Fx reference](https://learn.microsoft.com/en-us/power-platform/power-fx/formula-reference-canvas-apps)
+[Assessment and portfolio checklist](ASSESSMENT.md) · [Mounika Pullagora](https://github.com/pullagoramouika)
 
----
-
-[More from Mounika Pullagora](https://github.com/pullagoramouika)
+These are guided builds and reference files. You create and test the solution in your own environment.
